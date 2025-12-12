@@ -11,12 +11,14 @@ export function ResumeBuilderWindow() {
   useEffect(() => {
     const now = new Date()
     setDateString(
-      now.toLocaleDateString('en-US', {
+      now.toLocaleString('en-US', {
+        timeZone: 'Asia/Kolkata',
         weekday: 'short',
         day: 'numeric',
         month: 'short',
         hour: '2-digit',
         minute: '2-digit',
+        hour12: true,
       })
     )
   }, [])

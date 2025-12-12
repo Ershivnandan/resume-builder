@@ -41,7 +41,7 @@ export default function Navbar() {
               alt="ResumeBuilder Logo"
               width={32}
               height={32}
-              className="h-8 w-8"
+              className="h-8 w-8 object-contain"
               priority
             />
             <span className="text-xl font-semibold text-foreground">ResumeBuilder</span>

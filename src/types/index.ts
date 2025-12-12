@@ -1,4 +1,5 @@
 import { ServiceError } from './service-error'
-import { LoginCredentials, RegisterData, AuthResponse, User } from './auth'
+import type { LoginCredentials, RegisterData, AuthResponse, User } from './auth'
 
-export { ServiceError, LoginCredentials, RegisterData, AuthResponse, User }
+export { ServiceError }
+export type { LoginCredentials, RegisterData, AuthResponse, User }

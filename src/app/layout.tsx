@@ -18,6 +18,11 @@ export const metadata: Metadata = {
   title: 'ResumeBuilder - Create Professional Resumes with ATS Score',
   description:
     'Build professional resumes with our AI-powered builder. Check your ATS score instantly and optimize your resume for better job opportunities.',
+  icons: {
+    icon: '/logo.ico',
+    shortcut: '/logo.ico',
+    apple: '/logo.ico',
+  },
 }
 
 export default function RootLayout({
