@@ -45,7 +45,8 @@ export default function ResumeForm() {
         setIsGenerating(true);
         try {
             const currentData = getValues();
-            const response = await axios.post('/api/generate-resume', {
+            const apiUrl = process.env.NEXT_PUBLIC_API_URL || '';
+            const response = await axios.post(`${apiUrl}/generate-resume`, {
                 prompt,
                 currentData
             });

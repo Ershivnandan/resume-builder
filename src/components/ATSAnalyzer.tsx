@@ -28,7 +28,12 @@ export default function ATSAnalyzer() {
         formData.append('file', file);
 
         try {
-            const response = await axios.post('/api/ats-score', formData);
+            const apiUrl = process.env.NEXT_PUBLIC_API_URL || '';
+            const response = await axios.post(`${apiUrl}/ats-score`, formData, {
+                headers: {
+                    'Content-Type': 'multipart/form-data',
+                },
+            });
             setResult(response.data.analysis);
         } catch (error) {
             console.error("Analysis failed", error);

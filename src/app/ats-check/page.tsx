@@ -1,14 +1,34 @@
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/app/api/auth/[...nextauth]/route';
-import { redirect } from 'next/navigation';
+'use client';
+
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import ATSAnalyzer from '@/components/ATSAnalyzer';
+import { useCurrentUser } from '@/hooks/queries/auth.queries';
 
-export default async function ATSPage() {
-    const session = await getServerSession(authOptions);
+export default function ATSPage() {
+    const router = useRouter();
+    const { data: user, isLoading } = useCurrentUser();
 
-    if (!session) {
-        redirect('/api/auth/signin');
+    useEffect(() => {
+        if (!isLoading && !user) {
+            router.push('/');
+        }
+    }, [user, isLoading, router]);
+
+    if (isLoading) {
+        return (
+            <div className="min-h-screen bg-background flex items-center justify-center">
+                <div className="text-center">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+                    <p className="text-muted-foreground">Loading...</p>
+                </div>
+            </div>
+        );
+    }
+
+    if (!user) {
+        return null;
     }
 
     return (
